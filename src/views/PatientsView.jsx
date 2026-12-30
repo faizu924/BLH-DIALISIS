@@ -10,25 +10,11 @@ import {
   Users,
   Edit3,
 } from 'lucide-react';
-import type {
-  DialysisStation,
-  DialysisType,
-  Patient,
-  PatientStatus,
-} from '../types/dialysis';
 
-interface PatientsViewProps {
-  patients: Patient[];
-  stations: DialysisStation[];
-  onOpenAddPatient: () => void;
-  onEditPatient: (patient: Patient) => void;
-  onSelectPatient: (patientId: string) => void;
-  onScheduleForPatient: (patientId: string) => void;
-}
 
 const PAGE_SIZE = 5;
 
-export const PatientsView: React.FC<PatientsViewProps> = ({
+export const PatientsView = ({
   patients,
   stations,
   onOpenAddPatient,
@@ -37,11 +23,11 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
   onScheduleForPatient,
 }) => {
   const [search, setSearch] = useState('');
-  const [typeFilter, setTypeFilter] = useState<'ALL' | DialysisType>('ALL');
-  const [statusFilter, setStatusFilter] = useState<'ALL' | PatientStatus>('ALL');
-  const [stationFilter, setStationFilter] = useState<string>('ALL');
+  const [typeFilter, setTypeFilter] = useState('ALL');
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [stationFilter, setStationFilter] = useState('ALL');
   const [page, setPage] = useState(1);
-  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [openMenuId, setOpenMenuId] = useState(null);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -66,7 +52,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
   const startIdx = (currentPage - 1) * PAGE_SIZE;
   const pageRows = filtered.slice(startIdx, startIdx + PAGE_SIZE);
 
-  const formatSessionDate = (iso: string) => {
+  const formatSessionDate = (iso) => {
     const [y, m, d] = iso.split('-');
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     return `${d} ${months[Number(m) - 1] || m} ${y}`;
@@ -115,7 +101,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
           <select
             value={typeFilter}
             onChange={(e) => {
-              setTypeFilter(e.target.value as 'ALL' | DialysisType);
+              setTypeFilter(e.target.value | DialysisType);
               setPage(1);
             }}
             className="bg-white border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-700 shadow-xs focus:outline-none cursor-pointer"
@@ -128,7 +114,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => {
-              setStatusFilter(e.target.value as 'ALL' | PatientStatus);
+              setStatusFilter(e.target.value | PatientStatus);
               setPage(1);
             }}
             className="bg-white border border-slate-200/80 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-700 shadow-xs focus:outline-none cursor-pointer"

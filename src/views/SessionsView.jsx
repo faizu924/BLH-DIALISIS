@@ -8,27 +8,10 @@ import {
   Play,
   XCircle,
 } from 'lucide-react';
-import type {
-  DialysisSession,
-  DialysisStation,
-  Patient,
-  SessionStatus,
-} from '../types/dialysis';
 
-interface SessionsViewProps {
-  patients: Patient[];
-  sessions: DialysisSession[];
-  stations: DialysisStation[];
-  selectedDate: string;
-  onChangeDate: (date: string) => void;
-  onOpenScheduleModal: () => void;
-  onSelectPatient: (patientId: string) => void;
-  onUpdateSessionStatus: (sessionId: string, status: SessionStatus) => void;
-}
 
-type SessionFilterTab = 'today' | 'upcoming' | 'completed' | 'cancelled';
 
-export const SessionsView: React.FC<SessionsViewProps> = ({
+export const SessionsView = ({
   patients,
   sessions,
   stations,
@@ -38,9 +21,9 @@ export const SessionsView: React.FC<SessionsViewProps> = ({
   onSelectPatient,
   onUpdateSessionStatus,
 }) => {
-  const [filterTab, setFilterTab] = useState<SessionFilterTab>('today');
-  const [stationFilter, setStationFilter] = useState<string>('ALL');
-  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [filterTab, setFilterTab] = useState('today');
+  const [stationFilter, setStationFilter] = useState('ALL');
+  const [openMenuId, setOpenMenuId] = useState(null);
 
   const counts = useMemo(() => {
     const today = sessions.filter((s) => s.date === selectedDate).length;
@@ -61,7 +44,7 @@ export const SessionsView: React.FC<SessionsViewProps> = ({
     });
   }, [sessions, filterTab, stationFilter, selectedDate]);
 
-  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const pad2 = (n) => String(n).padStart(2, '0');
 
   return (
     <div className="space-y-4">
@@ -95,7 +78,7 @@ export const SessionsView: React.FC<SessionsViewProps> = ({
               { id: 'upcoming', label: `Upcoming (${pad2(counts.upcoming)})` },
               { id: 'completed', label: `Completed (${pad2(counts.completed)})` },
               { id: 'cancelled', label: `Cancelled (${pad2(counts.cancelled)})` },
-            ] as { id: SessionFilterTab; label: string }[]
+            ]
           ).map((t) => {
             const active = filterTab === t.id;
             return (

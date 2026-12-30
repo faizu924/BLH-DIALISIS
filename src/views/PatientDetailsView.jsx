@@ -14,28 +14,11 @@ import {
   Stethoscope,
   User,
 } from 'lucide-react';
-import type { DialysisSession, Patient } from '../types/dialysis';
 import { InteractiveLineChart } from '../components/Charts';
 
-interface PatientDetailsViewProps {
-  patient: Patient;
-  allPatients: Patient[];
-  sessions: DialysisSession[];
-  onBack: () => void;
-  onSelectPatient: (patientId: string) => void;
-  onEditPatient: (patient: Patient) => void;
-  onAddSession: (patientId: string) => void;
-  onAddClinicalNote: (patientId: string, text: string) => void;
-  onToggleMedication: (patientId: string, medId: string) => void;
-  onAddMedication: (
-    patientId: string,
-    med: { name: string; dose: string; frequency: string; route: 'IV' | 'PO' | 'SC' }
-  ) => void;
-}
 
-type DetailSubTab = 'overview' | 'history' | 'vitals' | 'medications' | 'notes';
 
-export const PatientDetailsView: React.FC<PatientDetailsViewProps> = ({
+export const PatientDetailsView = ({
   patient,
   allPatients,
   sessions,
@@ -47,12 +30,12 @@ export const PatientDetailsView: React.FC<PatientDetailsViewProps> = ({
   onToggleMedication,
   onAddMedication,
 }) => {
-  const [subTab, setSubTab] = useState<DetailSubTab>('overview');
+  const [subTab, setSubTab] = useState('overview');
   const [newNoteText, setNewNoteText] = useState('');
   const [medName, setMedName] = useState('');
   const [medDose, setMedDose] = useState('');
   const [medFreq, setMedFreq] = useState('OD');
-  const [medRoute, setMedRoute] = useState<'IV' | 'PO' | 'SC'>('PO');
+  const [medRoute, setMedRoute] = useState('PO');
 
   const patientSessions = useMemo(
     () =>
@@ -86,20 +69,20 @@ export const PatientDetailsView: React.FC<PatientDetailsViewProps> = ({
     [patient.vitalsHistory]
   );
 
-  const formatDate = (iso: string) => {
+  const formatDate = (iso) => {
     const [y, m, d] = iso.split('-');
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     return `${d} ${months[Number(m) - 1] || m} ${y}`;
   };
 
-  const handleNoteSubmit = (e: React.FormEvent) => {
+  const handleNoteSubmit = (e) => {
     e.preventDefault();
     if (!newNoteText.trim()) return;
     onAddClinicalNote(patient.id, newNoteText.trim());
     setNewNoteText('');
   };
 
-  const handleMedSubmit = (e: React.FormEvent) => {
+  const handleMedSubmit = (e) => {
     e.preventDefault();
     if (!medName.trim() || !medDose.trim()) return;
     onAddMedication(patient.id, {
@@ -273,7 +256,7 @@ export const PatientDetailsView: React.FC<PatientDetailsViewProps> = ({
             { id: 'vitals', label: 'Vitals & Labs', icon: FlaskConical },
             { id: 'medications', label: 'Medications', icon: Pill },
             { id: 'notes', label: 'Notes & Follow-ups', icon: FileText },
-          ] as { id: DetailSubTab; label: string; icon: React.ComponentType<{ className?: string }> }[]
+          ]
         ).map((t) => {
           const Icon = t.icon;
           const active = subTab === t.id;
@@ -614,7 +597,7 @@ export const PatientDetailsView: React.FC<PatientDetailsViewProps> = ({
                 />
                 <select
                   value={medRoute}
-                  onChange={(e) => setMedRoute(e.target.value as 'IV' | 'PO' | 'SC')}
+                  onChange={(e) => setMedRoute(e.target.value | 'PO' | 'SC')}
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-500"
                 >
                   <option value="IV">IV</option>

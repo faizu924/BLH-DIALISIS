@@ -11,16 +11,8 @@ import {
   AlertTriangle,
   Info,
 } from 'lucide-react';
-import type { DepartmentNotification, NavTab } from '../types/dialysis';
 
-interface NavbarProps {
-  activeTab: NavTab;
-  onSelectTab: (tab: NavTab) => void;
-  notifications: DepartmentNotification[];
-  onMarkAllRead: () => void;
-}
-
-const NAV_ITEMS: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
   { id: 'sessions', label: 'Sessions', icon: Calendar },
   { id: 'patients', label: 'Patients', icon: Users },
@@ -28,7 +20,7 @@ const NAV_ITEMS: { id: NavTab; label: string; icon: React.ComponentType<{ classN
   { id: 'reports', label: 'Reports', icon: FileText },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({
+export const Navbar = ({
   activeTab,
   onSelectTab,
   notifications,

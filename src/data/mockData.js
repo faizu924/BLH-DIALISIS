@@ -1,12 +1,4 @@
-import type {
-  DepartmentNotification,
-  DialysisSession,
-  DialysisStation,
-  GeneratedReport,
-  Patient,
-} from '../types/dialysis';
-
-export const INITIAL_PATIENTS: Patient[] = [
+export const INITIAL_PATIENTS = [
   {
     id: 'p-1',
     name: 'Johnson',
@@ -408,7 +400,7 @@ export const INITIAL_PATIENTS: Patient[] = [
   },
 ];
 
-export const INITIAL_SESSIONS: DialysisSession[] = [
+export const INITIAL_SESSIONS = [
   // Today: 2026-12-21
   { id: 'ses-1', patientId: 'p-1', date: '2026-12-21', time: '08:00 AM', type: 'HD', stationId: 'S-01', durationHrs: 4.0, elapsedHrs: 2.4, ufTargetL: 2.8, ufAchievedL: 1.7, ktv: 1.48, status: 'In Progress', complication: 'None' },
   { id: 'ses-2', patientId: 'p-6', date: '2026-12-21', time: '08:30 AM', type: 'HD', stationId: 'S-11', durationHrs: 4.0, elapsedHrs: 2.6, ufTargetL: 2.6, ufAchievedL: 1.7, ktv: 1.52, status: 'In Progress', complication: 'None' },
@@ -448,7 +440,7 @@ export const INITIAL_SESSIONS: DialysisSession[] = [
   { id: 'ses-30', patientId: 'p-8', date: '2026-12-18', time: '09:00 AM', type: 'HD', stationId: 'S-05', durationHrs: 3.5, elapsedHrs: 3.5, ufTargetL: 2.0, ufAchievedL: 2.0, ktv: 1.38, status: 'Completed', complication: 'Access Clotting' },
 ];
 
-export const INITIAL_STATIONS: DialysisStation[] = [
+export const INITIAL_STATIONS = [
   { id: 'S-01', name: 'Station S-01', wing: 'Hemodialysis Wing A', machineModel: 'Fresenius 5008S', status: 'In Use', currentSessionId: 'ses-1' },
   { id: 'S-02', name: 'Station S-02', wing: 'Hemodialysis Wing A', machineModel: 'Fresenius 5008S', status: 'In Use', currentSessionId: 'ses-3' },
   { id: 'S-03', name: 'Station S-03', wing: 'Hemodialysis Wing A', machineModel: 'Fresenius 5008S', status: 'Available', lastSanitized: '10:15 AM' },
@@ -464,7 +456,7 @@ export const INITIAL_STATIONS: DialysisStation[] = [
   { id: 'PD-01', name: 'PD Suite 01', wing: 'Peritoneal Unit', machineModel: 'Baxter HomeChoice Claria', status: 'Available', lastSanitized: '09:00 AM' },
 ];
 
-export const INITIAL_REPORTS: GeneratedReport[] = [
+export const INITIAL_REPORTS = [
   {
     id: 'rep-1',
     name: 'Monthly Dialysis Summary',
@@ -515,7 +507,7 @@ export const INITIAL_REPORTS: GeneratedReport[] = [
   },
 ];
 
-export const INITIAL_NOTIFICATIONS: DepartmentNotification[] = [
+export const INITIAL_NOTIFICATIONS = [
   {
     id: 'notif-1',
     title: 'Station S-12 Under Maintenance',

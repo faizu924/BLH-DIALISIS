@@ -11,25 +11,9 @@ import {
   Wrench,
   Calendar,
 } from 'lucide-react';
-import type {
-  DialysisSession,
-  DialysisStation,
-  Patient,
-  StationStatus,
-} from '../types/dialysis';
 
-interface StationsViewProps {
-  stations: DialysisStation[];
-  sessions: DialysisSession[];
-  patients: Patient[];
-  onOpenAddStation: () => void;
-  onAssignSession: (stationId: string) => void;
-  onEndSession: (stationId: string, sessionId: string) => void;
-  onUpdateStationStatus: (stationId: string, status: StationStatus) => void;
-  onViewPatient: (patientId: string) => void;
-}
 
-export const StationsView: React.FC<StationsViewProps> = ({
+export const StationsView = ({
   stations,
   sessions,
   patients,
@@ -39,8 +23,8 @@ export const StationsView: React.FC<StationsViewProps> = ({
   onUpdateStationStatus,
   onViewPatient,
 }) => {
-  const [statusFilter, setStatusFilter] = useState<'ALL' | StationStatus>('ALL');
-  const [selectedStationId, setSelectedStationId] = useState<string>(stations[0]?.id || 'S-01');
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [selectedStationId, setSelectedStationId] = useState(stations[0]?.id || 'S-01');
 
   const counts = useMemo(() => {
     return {
@@ -66,7 +50,7 @@ export const StationsView: React.FC<StationsViewProps> = ({
     ? patients.find((p) => p.id === activeSession.patientId)
     : undefined;
 
-  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const pad2 = (n) => String(n).padStart(2, '0');
 
   return (
     <div className="space-y-4">
@@ -87,7 +71,7 @@ export const StationsView: React.FC<StationsViewProps> = ({
         <div className="flex items-center gap-3">
           <select
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value as 'ALL' | StationStatus)}
+            onChange={(e) => setStatusFilter(e.target.value | StationStatus)}
             className="bg-white border border-slate-200/80 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-xs focus:outline-none cursor-pointer"
           >
             <option value="ALL">All Stations</option>

@@ -1,26 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { X, Download, Calendar, UserPlus, BedDouble, FileText } from 'lucide-react';
-import type {
-  DialysisSession,
-  DialysisStation,
-  DialysisType,
-  GeneratedReport,
-  Patient,
-  PatientStatus,
-} from '../types/dialysis';
 
-interface ScheduleSessionModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  patients: Patient[];
-  stations: DialysisStation[];
-  preselectedPatientId?: string;
-  preselectedStationId?: string;
-  defaultDate?: string;
-  onSave: (session: Omit<DialysisSession, 'id'>) => void;
-}
 
-export const ScheduleSessionModal: React.FC<ScheduleSessionModalProps> = ({
+export const ScheduleSessionModal = ({
   isOpen,
   onClose,
   patients,
@@ -33,7 +15,7 @@ export const ScheduleSessionModal: React.FC<ScheduleSessionModalProps> = ({
   const [patientId, setPatientId] = useState(preselectedPatientId || patients[0]?.id || '');
   const [date, setDate] = useState(defaultDate);
   const [time, setTime] = useState('02:00 PM');
-  const [type, setType] = useState<DialysisType>('HD');
+  const [type, setType] = useState('HD');
   const [stationId, setStationId] = useState(preselectedStationId || 'S-05');
   const [durationHrs, setDurationHrs] = useState(4.0);
   const [ufTargetL, setUfTargetL] = useState(2.5);
@@ -57,7 +39,7 @@ export const ScheduleSessionModal: React.FC<ScheduleSessionModalProps> = ({
     }
   }, [isOpen, preselectedPatientId, preselectedStationId, defaultDate, patients]);
 
-  const handlePatientChange = (pid: string) => {
+  const handlePatientChange = (pid) => {
     setPatientId(pid);
     const p = patients.find((x) => x.id === pid);
     if (p) {
@@ -72,7 +54,7 @@ export const ScheduleSessionModal: React.FC<ScheduleSessionModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!patientId) return;
     onSave({
@@ -162,7 +144,7 @@ export const ScheduleSessionModal: React.FC<ScheduleSessionModalProps> = ({
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">Dialysis Type</label>
               <select
                 value={type}
-                onChange={(e) => setType(e.target.value as DialysisType)}
+                onChange={(e) => setType(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               >
                 <option value="HD">Hemodialysis (HD)</option>
@@ -249,29 +231,8 @@ export const ScheduleSessionModal: React.FC<ScheduleSessionModalProps> = ({
   );
 };
 
-interface PatientFormModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  editingPatient?: Patient | null;
-  stations: DialysisStation[];
-  onSave: (data: {
-    name: string;
-    uhid: string;
-    age: number;
-    gender: 'M' | 'F';
-    mobile: string;
-    diagnosis: string;
-    dialysisType: DialysisType;
-    vascularAccess: string;
-    defaultStation: string;
-    sessionDurationHrs: number;
-    targetUfLiters: number;
-    dryWeightKg: number;
-    status: PatientStatus;
-  }) => void;
-}
 
-export const PatientFormModal: React.FC<PatientFormModalProps> = ({
+export const PatientFormModal = ({
   isOpen,
   onClose,
   editingPatient,
@@ -281,16 +242,16 @@ export const PatientFormModal: React.FC<PatientFormModalProps> = ({
   const [name, setName] = useState('');
   const [uhid, setUhid] = useState('');
   const [age, setAge] = useState(54);
-  const [gender, setGender] = useState<'M' | 'F'>('M');
+  const [gender, setGender] = useState('M');
   const [mobile, setMobile] = useState('+1 555-0190');
   const [diagnosis, setDiagnosis] = useState('CKD - Stage 5');
-  const [dialysisType, setDialysisType] = useState<DialysisType>('HD');
+  const [dialysisType, setDialysisType] = useState('HD');
   const [vascularAccess, setVascularAccess] = useState('AV Fistula (Left)');
   const [defaultStation, setDefaultStation] = useState('S-05');
   const [sessionDurationHrs, setSessionDurationHrs] = useState(4.0);
   const [targetUfLiters, setTargetUfLiters] = useState(2.4);
   const [dryWeightKg, setDryWeightKg] = useState(68.0);
-  const [status, setStatus] = useState<PatientStatus>('Active');
+  const [status, setStatus] = useState('Active');
 
   useEffect(() => {
     if (isOpen) {
@@ -328,7 +289,7 @@ export const PatientFormModal: React.FC<PatientFormModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!name.trim()) return;
     onSave({
@@ -413,7 +374,7 @@ export const PatientFormModal: React.FC<PatientFormModalProps> = ({
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">Gender</label>
               <select
                 value={gender}
-                onChange={(e) => setGender(e.target.value as 'M' | 'F')}
+                onChange={(e) => setGender(e.target.value | 'F')}
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               >
                 <option value="M">Male</option>
@@ -424,7 +385,7 @@ export const PatientFormModal: React.FC<PatientFormModalProps> = ({
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">Status</label>
               <select
                 value={status}
-                onChange={(e) => setStatus(e.target.value as PatientStatus)}
+                onChange={(e) => setStatus(e.target.value)}
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               >
                 <option value="Active">Active</option>
@@ -460,7 +421,7 @@ export const PatientFormModal: React.FC<PatientFormModalProps> = ({
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">Modality</label>
               <select
                 value={dialysisType}
-                onChange={(e) => setDialysisType(e.target.value as DialysisType)}
+                onChange={(e) => setDialysisType(e.target.value)}
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               >
                 <option value="HD">HD (Hemodialysis)</option>
@@ -546,21 +507,15 @@ export const PatientFormModal: React.FC<PatientFormModalProps> = ({
   );
 };
 
-interface AddStationModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  existingIds: string[];
-  onSave: (station: DialysisStation) => void;
-}
 
-export const AddStationModal: React.FC<AddStationModalProps> = ({
+export const AddStationModal = ({
   isOpen,
   onClose,
   existingIds,
   onSave,
 }) => {
   const [id, setId] = useState('S-13');
-  const [wing, setWing] = useState<DialysisStation['wing']>('Hemodialysis Wing B');
+  const [wing, setWing] = useState('Hemodialysis Wing B');
   const [machineModel, setMachineModel] = useState('Fresenius 5008S');
 
   useEffect(() => {
@@ -573,7 +528,7 @@ export const AddStationModal: React.FC<AddStationModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!id.trim()) return;
     onSave({
@@ -623,7 +578,7 @@ export const AddStationModal: React.FC<AddStationModalProps> = ({
             <label className="block text-xs font-semibold text-slate-700 mb-1.5">Department Wing</label>
             <select
               value={wing}
-              onChange={(e) => setWing(e.target.value as DialysisStation['wing'])}
+              onChange={(e) => setWing(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             >
               <option value="Hemodialysis Wing A">Hemodialysis Wing A</option>
@@ -665,13 +620,8 @@ export const AddStationModal: React.FC<AddStationModalProps> = ({
   );
 };
 
-interface ReportPreviewModalProps {
-  report: GeneratedReport | null;
-  onClose: () => void;
-  onDownload: (report: GeneratedReport) => void;
-}
 
-export const ReportPreviewModal: React.FC<ReportPreviewModalProps> = ({
+export const ReportPreviewModal = ({
   report,
   onClose,
   onDownload,

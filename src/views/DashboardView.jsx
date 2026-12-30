@@ -9,23 +9,8 @@ import {
   Users,
   Wrench,
 } from 'lucide-react';
-import type {
-  DialysisSession,
-  DialysisStation,
-  NavTab,
-  Patient,
-} from '../types/dialysis';
 import { InteractiveBarChart, InteractiveDonutChart } from '../components/Charts';
 
-interface DashboardViewProps {
-  patients: Patient[];
-  sessions: DialysisSession[];
-  stations: DialysisStation[];
-  selectedDate: string;
-  onChangeDate: (date: string) => void;
-  onNavigateTab: (tab: NavTab) => void;
-  onSelectPatient: (patientId: string) => void;
-}
 
 const DATE_OPTIONS = [
   { value: '2026-12-21', label: 'Mon, Dec 21, 2026' },
@@ -35,7 +20,7 @@ const DATE_OPTIONS = [
   { value: '2026-12-18', label: 'Fri, Dec 18, 2026' },
 ];
 
-export const DashboardView: React.FC<DashboardViewProps> = ({
+export const DashboardView = ({
   patients,
   sessions,
   stations,
@@ -78,7 +63,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     ];
   }, [patients]);
 
-  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const pad2 = (n) => String(n).padStart(2, '0');
 
   const scheduleRows = daySessions.slice(0, 5);
 

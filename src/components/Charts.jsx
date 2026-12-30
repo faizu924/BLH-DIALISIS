@@ -1,22 +1,8 @@
 import React, { useState } from 'react';
 
-export interface BarDatum {
-  label: string;
-  primary: number;
-  secondary?: number;
-}
 
-interface BarChartProps {
-  data: BarDatum[];
-  primaryLabel?: string;
-  secondaryLabel?: string;
-  primaryColor?: string;
-  secondaryColor?: string;
-  height?: number;
-  unit?: string;
-}
 
-export const InteractiveBarChart: React.FC<BarChartProps> = ({
+export const InteractiveBarChart = ({
   data,
   primaryLabel = 'HD',
   secondaryLabel = 'PD',
@@ -25,7 +11,7 @@ export const InteractiveBarChart: React.FC<BarChartProps> = ({
   height = 155,
   unit = '',
 }) => {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState(null);
 
   const maxVal = Math.max(
     1,
@@ -127,23 +113,9 @@ export const InteractiveBarChart: React.FC<BarChartProps> = ({
   );
 };
 
-export interface LinePoint {
-  label: string;
-  v1: number;
-  v2?: number;
-}
 
-interface DualLineChartProps {
-  data: LinePoint[];
-  label1: string;
-  label2?: string;
-  color1?: string;
-  color2?: string;
-  unit?: string;
-  height?: number;
-}
 
-export const InteractiveLineChart: React.FC<DualLineChartProps> = ({
+export const InteractiveLineChart = ({
   data,
   label1,
   label2,
@@ -152,7 +124,7 @@ export const InteractiveLineChart: React.FC<DualLineChartProps> = ({
   unit = '',
   height = 155,
 }) => {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState(null);
 
   if (data.length === 0) {
     return (
@@ -175,9 +147,9 @@ export const InteractiveLineChart: React.FC<DualLineChartProps> = ({
   const maxVal = Math.ceil(Math.max(...allVals) * 1.08) || 10;
   const range = Math.max(1, maxVal - minVal);
 
-  const getX = (i: number) =>
+  const getX = (i) =>
     data.length === 1 ? padL + chartW / 2 : padL + (i / (data.length - 1)) * chartW;
-  const getY = (val: number) => padT + chartH - ((val - minVal) / range) * chartH;
+  const getY = (val) => padT + chartH - ((val - minVal) / range) * chartH;
 
   const path1 = data
     .map((d, i) => `${i === 0 ? 'M' : 'L'} ${getX(i).toFixed(1)} ${getY(d.v1).toFixed(1)}`)
@@ -318,19 +290,10 @@ export const InteractiveLineChart: React.FC<DualLineChartProps> = ({
   );
 };
 
-export interface DonutSegment {
-  label: string;
-  value: number;
-  color: string;
-}
 
-export const InteractiveDonutChart: React.FC<{
-  segments: DonutSegment[];
-  centerLabel: string;
-  centerValue: string | number;
-}> = ({ segments, centerLabel, centerValue }) => {
-  const [hovered, setHovered] = useState<string | null>(null);
-  const [pinned, setPinned] = useState<string | null>(null);
+export const InteractiveDonutChart = ({ segments, centerLabel, centerValue }) => {
+  const [hovered, setHovered] = useState(null);
+  const [pinned, setPinned] = useState(null);
   const total = Math.max(1, segments.reduce((acc, s) => acc + s.value, 0));
   const radius = 52;
   const circumference = 2 * Math.PI * radius;

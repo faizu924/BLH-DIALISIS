@@ -11,28 +11,12 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
-import type {
-  DialysisSession,
-  DialysisStation,
-  GeneratedReport,
-  Patient,
-  ReportType,
-} from '../types/dialysis';
 import {
   InteractiveBarChart,
   InteractiveDonutChart,
   InteractiveLineChart,
 } from '../components/Charts';
 
-interface ReportsViewProps {
-  patients: Patient[];
-  sessions: DialysisSession[];
-  stations: DialysisStation[];
-  reports: GeneratedReport[];
-  onGenerateReport: (category: ReportType, periodLabel: string) => void;
-  onPreviewReport: (report: GeneratedReport) => void;
-  onDownloadReport: (report: GeneratedReport) => void;
-}
 
 const DATE_RANGES = [
   { id: 'dec-1-21', label: '01 Dec 2026 – 21 Dec 2026', start: '2026-12-01', end: '2026-12-21' },
@@ -40,7 +24,7 @@ const DATE_RANGES = [
   { id: 'all', label: 'All Recorded Sessions', start: '2026-01-01', end: '2026-12-31' },
 ];
 
-export const ReportsView: React.FC<ReportsViewProps> = ({
+export const ReportsView = ({
   patients,
   sessions,
   stations,
@@ -50,8 +34,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
   onDownloadReport,
 }) => {
   const [dateRangeId, setDateRangeId] = useState('dec-1-21');
-  const [activeReportTab, setActiveReportTab] = useState<ReportType>('Session Report');
-  const [customType, setCustomType] = useState<ReportType>('Session Report');
+  const [activeReportTab, setActiveReportTab] = useState('Session Report');
+  const [customType, setCustomType] = useState('Session Report');
   const [customRangeId, setCustomRangeId] = useState('dec-1-21');
 
   const activeRange = DATE_RANGES.find((r) => r.id === dateRangeId) || DATE_RANGES[0];
@@ -72,7 +56,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
   // Dynamic charts per report tab
   const sessionBarData = useMemo(() => {
-    const byDate: Record<string, { hd: number; pd: number }> = {};
+    const byDate = {};
     scopedSessions.forEach((s) => {
       if (!byDate[s.date]) byDate[s.date] = { hd: 0, pd: 0 };
       if (s.type === 'HD') byDate[s.date].hd += 1;
@@ -105,7 +89,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
   }, [scopedSessions]);
 
   const complicationSegments = useMemo(() => {
-    const counts: Record<string, number> = {};
+    const counts = {};
     scopedSessions.forEach((s) => {
       if (s.complication !== 'None') {
         counts[s.complication] = (counts[s.complication] || 0) + 1;
@@ -123,7 +107,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
     }));
   }, [scopedSessions]);
 
-  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const pad2 = (n) => String(n).padStart(2, '0');
 
   return (
     <div className="space-y-4">
@@ -225,7 +209,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
             { id: 'Station Utilization', icon: BedDouble },
             { id: 'Outcome Report', icon: TrendingUp },
             { id: 'Complication Report', icon: AlertTriangle },
-          ] as { id: ReportType; icon: React.ComponentType<{ className?: string }> }[]
+          ]
         ).map((t) => {
           const Icon = t.icon;
           const active = activeReportTab === t.id;
@@ -398,7 +382,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
             <label className="block text-xs font-semibold text-slate-700 mb-1.5">Report Type</label>
             <select
               value={customType}
-              onChange={(e) => setCustomType(e.target.value as ReportType)}
+              onChange={(e) => setCustomType(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer"
             >
               <option value="Session Report">Session Report</option>

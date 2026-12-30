@@ -6,17 +6,6 @@ import {
   INITIAL_SESSIONS,
   INITIAL_STATIONS,
 } from './data/mockData';
-import type {
-  DepartmentNotification,
-  DialysisSession,
-  DialysisStation,
-  GeneratedReport,
-  NavTab,
-  Patient,
-  ReportType,
-  SessionStatus,
-  StationStatus,
-} from './types/dialysis';
 import { Navbar } from './components/Navbar';
 import { DashboardView } from './views/DashboardView';
 import { SessionsView } from './views/SessionsView';
@@ -31,39 +20,39 @@ import {
   ScheduleSessionModal,
 } from './components/Modals';
 
-const VALID_TABS: NavTab[] = ['dashboard', 'sessions', 'patients', 'stations', 'reports'];
+const VALID_TABS = ['dashboard', 'sessions', 'patients', 'stations', 'reports'];
 
-function getTabFromPath(): NavTab {
-  const seg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() as NavTab;
+function getTabFromPath() {
+  const seg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   return VALID_TABS.includes(seg) ? seg : 'dashboard';
 }
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>(getTabFromPath);
-  const [selectedPatientId, setSelectedPatientId] = useState<string | null>(null);
-  const [selectedDate, setSelectedDate] = useState<string>('2026-12-21');
+  const [activeTab, setActiveTab] = useState(getTabFromPath);
+  const [selectedPatientId, setSelectedPatientId] = useState(null);
+  const [selectedDate, setSelectedDate] = useState('2026-12-21');
 
-  const [patients, setPatients] = useState<Patient[]>(INITIAL_PATIENTS);
-  const [sessions, setSessions] = useState<DialysisSession[]>(INITIAL_SESSIONS);
-  const [stations, setStations] = useState<DialysisStation[]>(INITIAL_STATIONS);
-  const [reports, setReports] = useState<GeneratedReport[]>(INITIAL_REPORTS);
+  const [patients, setPatients] = useState(INITIAL_PATIENTS);
+  const [sessions, setSessions] = useState(INITIAL_SESSIONS);
+  const [stations, setStations] = useState(INITIAL_STATIONS);
+  const [reports, setReports] = useState(INITIAL_REPORTS);
   const [notifications, setNotifications] =
-    useState<DepartmentNotification[]>(INITIAL_NOTIFICATIONS);
+    useState(INITIAL_NOTIFICATIONS);
 
   // Modals state
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
-  const [schedulePrePatientId, setSchedulePrePatientId] = useState<string | undefined>(undefined);
-  const [schedulePreStationId, setSchedulePreStationId] = useState<string | undefined>(undefined);
+  const [schedulePrePatientId, setSchedulePrePatientId] = useState(undefined);
+  const [schedulePreStationId, setSchedulePreStationId] = useState(undefined);
 
   const [patientModalOpen, setPatientModalOpen] = useState(false);
-  const [editingPatient, setEditingPatient] = useState<Patient | null>(null);
+  const [editingPatient, setEditingPatient] = useState(null);
 
   const [addStationOpen, setAddStationOpen] = useState(false);
-  const [previewReport, setPreviewReport] = useState<GeneratedReport | null>(null);
+  const [previewReport, setPreviewReport] = useState(null);
 
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState(null);
 
-  const showToast = (msg: string) => {
+  const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(null), 3200);
   };
@@ -77,20 +66,20 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const handleSelectTab = (tab: NavTab) => {
+  const handleSelectTab = (tab) => {
     setActiveTab(tab);
     setSelectedPatientId(null);
     window.history.pushState(null, '', `/${tab}`);
   };
 
-  const handleOpenPatientDetails = (patientId: string) => {
+  const handleOpenPatientDetails = (patientId) => {
     setSelectedPatientId(patientId);
     setActiveTab('patients');
   };
 
-  const handleSaveSession = (data: Omit<DialysisSession, 'id'>) => {
+  const handleSaveSession = (data) => {
     const newId = `ses-${Date.now()}`;
-    const newSession: DialysisSession = { ...data, id: newId };
+    const newSession = { ...data, id: newId };
     setSessions((prev) => [newSession, ...prev]);
 
     // Update patient's next session
@@ -121,7 +110,7 @@ export function App() {
     );
   };
 
-  const handleUpdateSessionStatus = (sessionId: string, status: SessionStatus) => {
+  const handleUpdateSessionStatus = (sessionId, status) => {
     const target = sessions.find((s) => s.id === sessionId);
     if (!target) return;
 
@@ -169,7 +158,7 @@ export function App() {
     showToast(`Session marked as ${status}`);
   };
 
-  const handleEndStationSession = (stationId: string, sessionId: string) => {
+  const handleEndStationSession = (stationId, sessionId) => {
     handleUpdateSessionStatus(sessionId, 'Completed');
     setStations((prev) =>
       prev.map((st) =>
@@ -181,7 +170,7 @@ export function App() {
     showToast(`Session on ${stationId} ended — station moved to Cleaning`);
   };
 
-  const handleUpdateStationStatus = (stationId: string, status: StationStatus) => {
+  const handleUpdateStationStatus = (stationId, status) => {
     setStations((prev) =>
       prev.map((st) =>
         st.id === stationId
@@ -197,21 +186,7 @@ export function App() {
     showToast(`Station ${stationId} updated to ${status}`);
   };
 
-  const handleSavePatient = (data: {
-    name: string;
-    uhid: string;
-    age: number;
-    gender: 'M' | 'F';
-    mobile: string;
-    diagnosis: string;
-    dialysisType: 'HD' | 'PD';
-    vascularAccess: string;
-    defaultStation: string;
-    sessionDurationHrs: number;
-    targetUfLiters: number;
-    dryWeightKg: number;
-    status: 'Active' | 'Follow-up' | 'Inactive';
-  }) => {
+  const handleSavePatient = (data) => {
     if (editingPatient) {
       setPatients((prev) =>
         prev.map((p) => (p.id === editingPatient.id ? { ...p, ...data } : p))
@@ -231,7 +206,7 @@ export function App() {
         { bg: 'bg-amber-100', text: 'text-amber-700' },
       ];
       const pick = colors[patients.length % colors.length];
-      const newPatient: Patient = {
+      const newPatient = {
         id: `p-${Date.now()}`,
         ...data,
         initials,
@@ -287,7 +262,7 @@ export function App() {
     setEditingPatient(null);
   };
 
-  const handleAddClinicalNote = (patientId: string, text: string) => {
+  const handleAddClinicalNote = (patientId, text) => {
     setPatients((prev) =>
       prev.map((p) =>
         p.id === patientId
@@ -309,7 +284,7 @@ export function App() {
     showToast('Clinical note added');
   };
 
-  const handleToggleMedication = (patientId: string, medId: string) => {
+  const handleToggleMedication = (patientId, medId) => {
     setPatients((prev) =>
       prev.map((p) =>
         p.id === patientId
@@ -324,10 +299,7 @@ export function App() {
     );
   };
 
-  const handleAddMedication = (
-    patientId: string,
-    med: { name: string; dose: string; frequency: string; route: 'IV' | 'PO' | 'SC' }
-  ) => {
+  const handleAddMedication = (patientId, med) => {
     setPatients((prev) =>
       prev.map((p) =>
         p.id === patientId
@@ -344,13 +316,13 @@ export function App() {
     showToast(`Prescribed ${med.name}`);
   };
 
-  const handleAddStation = (station: DialysisStation) => {
+  const handleAddStation = (station) => {
     setStations((prev) => [...prev, station]);
     showToast(`Commissioned ${station.id}`);
   };
 
-  const handleGenerateReport = (category: ReportType, periodLabel: string) => {
-    const typeMap: Record<ReportType, GeneratedReport['type']> = {
+  const handleGenerateReport = (category, periodLabel) => {
+    const typeMap = {
       'Session Report': 'Summary',
       'Patient Report': 'Patient',
       'Station Utilization': 'Utilization',
@@ -361,7 +333,7 @@ export function App() {
     const complications = sessions.filter((s) => s.complication !== 'None').length;
     const uniquePatients = new Set(sessions.map((s) => s.patientId)).size;
 
-    const newRep: GeneratedReport = {
+    const newRep = {
       id: `rep-${Date.now()}`,
       name: `${category} (${periodLabel.split('–')[0].trim()})`,
       period: periodLabel,
@@ -378,7 +350,7 @@ export function App() {
     showToast(`Generated ${category}`);
   };
 
-  const handleDownloadReport = (rep: GeneratedReport) => {
+  const handleDownloadReport = (rep) => {
     const rows = [
       ['Report Name', rep.name],
       ['Period', rep.period],
