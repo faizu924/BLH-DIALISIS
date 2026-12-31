@@ -10,6 +10,8 @@ import {
   CheckCheck,
   AlertTriangle,
   Info,
+  Menu,
+  X,
 } from 'lucide-react';
 
 const NAV_ITEMS = [
@@ -28,6 +30,7 @@ export const Navbar = ({
 }) => {
   const [showNotif, setShowNotif] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -42,8 +45,8 @@ export const Navbar = ({
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   return (
-    <header className="relative z-30 bg-white border-b border-slate-200/80 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-7 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 bg-white border-b border-slate-200/80 shadow-[0_2px_12px_rgba(15,23,42,0.03)] pt-[env(safe-area-inset-top)]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-7 h-16 flex items-center justify-between gap-3 sm:gap-4">
         {/* Brand Logo — BloomLife HOSPITAL */}
         <button
           onClick={() => onSelectTab('dashboard')}
@@ -56,9 +59,9 @@ export const Navbar = ({
           />
         </button>
 
-        {/* Navigation Pills — only this box moves to bottom when scrolled, returns to top header at top */}
+        {/* Desktop & Tablet Navigation Pills — hidden on mobile; floats at bottom on tablet/desktop when scrolled */}
         <nav
-          className={`flex items-center gap-1 sm:gap-2 overflow-x-auto ${
+          className={`hidden md:flex items-center gap-1 lg:gap-2 overflow-x-auto ${
             isScrolled
               ? 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-full px-2.5 py-1.5 shadow-[0_10px_30px_rgba(15,23,42,0.15)]'
               : 'py-1'
@@ -92,6 +95,7 @@ export const Navbar = ({
               onClick={() => {
                 setShowNotif((prev) => !prev);
                 setShowProfile(false);
+                setMobileMenuOpen(false);
               }}
               aria-label="Department notifications"
               className="relative p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
@@ -103,7 +107,7 @@ export const Navbar = ({
             </button>
 
             {showNotif && (
-              <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-4 z-50">
+              <div className="fixed sm:absolute right-4 sm:right-0 top-16 sm:top-full mt-2 w-[calc(100vw-2rem)] sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-4 z-50">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-sm font-bold text-slate-900">
                     Department Alerts ({unreadCount} unread)
@@ -157,6 +161,7 @@ export const Navbar = ({
               onClick={() => {
                 setShowProfile((prev) => !prev);
                 setShowNotif(false);
+                setMobileMenuOpen(false);
               }}
               className="flex items-center gap-1.5 cursor-pointer focus:outline-none"
             >
@@ -195,8 +200,52 @@ export const Navbar = ({
               </div>
             )}
           </div>
+
+          {/* Mobile Hamburger Button (Three Lines) — visible only on mobile */}
+          <button
+            onClick={() => {
+              setMobileMenuOpen((prev) => !prev);
+              setShowNotif(false);
+              setShowProfile(false);
+            }}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            className="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 active:bg-slate-200/70 transition-colors cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Navigation Drawer — visible only on mobile when open */}
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-slate-200/80 bg-white px-4 py-3 space-y-1 shadow-lg"
+        >
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  onSelectTab(item.id);
+                  setMobileMenuOpen(false);
+                }}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-[#e8f1ff] text-[#1d6ae5] font-semibold'
+                    : 'text-slate-700 hover:bg-slate-100/80 active:bg-slate-100'
+                }`}
+              >
+                <Icon className={`w-5 h-5 ${isActive ? 'text-[#1d6ae5]' : 'text-slate-500'}`} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
     </header>
   );
 };
