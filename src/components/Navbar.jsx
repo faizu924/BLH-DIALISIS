@@ -46,17 +46,20 @@ export const Navbar = ({
 
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-slate-200/80 shadow-[0_2px_12px_rgba(15,23,42,0.03)] pt-[env(safe-area-inset-top)]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-7 h-16 flex items-center justify-between gap-3 sm:gap-4">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-7 min-h-16 py-2 flex items-center justify-between gap-3 sm:gap-4">
         {/* Brand Logo — BloomLife HOSPITAL */}
         <button
           onClick={() => onSelectTab('dashboard')}
-          className="flex items-center text-left group cursor-pointer focus:outline-none"
+          className="flex flex-col items-start justify-center text-left group cursor-pointer focus:outline-none shrink-0"
         >
           <img
             src="/bloomlife-logo.png"
             alt="BloomLife Hospital"
-            className="h-9 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+            className="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-[1.02]"
           />
+          <span className="text-[11px] sm:text-xs font-semibold tracking-wide text-slate-600 leading-tight mt-0.5">
+            Dialysis Dashboard
+          </span>
         </button>
 
         {/* Desktop & Tablet Navigation Pills — hidden on mobile; floats at bottom on tablet/desktop when scrolled */}
